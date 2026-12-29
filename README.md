@@ -65,19 +65,29 @@
 
 ## Architecture: Four Synergistic Pillars
 
-1. **Hadamard Bit-Nibble Compositional Byte Codec:**
-   $$E_{\text{eff}}(b) = W_{\text{struct}}\,\phi(b) + E_{\text{hi}}[\text{hi}(b)] \odot E_{\text{lo}}[\text{lo}(b)] \in \mathbb{R}^D$$
-   Full-rank $256 \times D$ tied byte representation in **$72 D$ parameters** (`2,880` params at $D=40$ — **3.55× smaller** than `Embedding(256, 40)`), breaking additive nibble independence via CP-rank-$D$ Hadamard factorization.
+### 1. Hadamard Bit-Nibble Compositional Byte Codec
 
-2. **Singularity-Free $\operatorname{Spin}(4) = SU(2)_L \times SU(2)_R$ Biquaternion Rotor ($h_0 = e_1 \in S^3$):**
-   $$h_t = (1 - \gamma_t)\,\big(p_t \otimes h_{t-1} \otimes \bar{q}_t\big) + \gamma_t\,u_t$$
-   Left-only $SU(2)_L$ stalls at `48.5%` on $A_5$ (double-cover sign ambiguity), and Cayley $SO(4)$ stalls at `61.8%` (singularity at $\pi$-involutions). Biquaternion $\operatorname{Spin}(4)$ covers all of $SO(4)$ smoothly with an exact $O(\log T)$ Hillis–Steele parallel scan — hitting **`100%` on Parity, $S_3$, and $A_5$ ($NC^1$-complete)** while improving natural English Val BPB by `-0.038`.
+$$
+E_{\text{eff}}(b) = W_{\text{struct}}\,\phi(b) + E_{\text{hi}}[\text{hi}(b)] \odot E_{\text{lo}}[\text{lo}(b)] \in \mathbb{R}^D
+$$
 
-3. **Zero-Parameter Holographic N-Gram Shift-Key DeltaNet:**
-   Constructs a 0-parameter $5\times$ order-sensitive Holographic Reduced Representation (HRR) of unigrams + circular-rolled bigrams + trigrams, paired with **asymmetric Shift-1 key binding** ($q_t = \Phi(u_t),\; k_t = \Phi(u_{t-1})$) inside a rectangular $[d_m \times 5 d_m]$ exact chunkwise WY Gated DeltaNet ($\lambda_{\min} = 0.97$) — unlocking `100%` MQAR, `97%` Induction, and `+0.280 BPB` live real-text copying.
+Full-rank $256 \times D$ tied byte representation in $72 D$ parameters (`2,880` params at $D=40$ — **3.55× smaller** than `Embedding(256, 40)`), breaking additive nibble independence via CP-rank $D$ Hadamard factorization.
 
-4. **Decoupled Sandwich Pre-Norm DenseSkip Looped Core (`L=4`):**
-   Runs the Algebraic Twin **once** on pristine embeddings $x_0$ (preventing loop corruption and running 4× faster), runs 3 shared Pre-Norm DenseSkip iterations of `Conv(k=4) + Blelloch SignedMinGRU + SwiGLU`, injects the Algebraic Twin cleanly before the final refinement loop, and reads out through tied Hadamard logits.
+### 2. Singularity-Free $\mathrm{Spin}(4) = SU(2)_L \times SU(2)_R$ Biquaternion Rotor ($h_0 = e_1 \in S^3$)
+
+$$
+h_t = (1 - \gamma_t)\,\big(p_t \otimes h_{t-1} \otimes \bar{q}_t\big) + \gamma_t\,u_t
+$$
+
+Left-only $SU(2)_L$ stalls at `48.5%` on $A_5$ (double-cover sign ambiguity), and Cayley $SO(4)$ stalls at `61.8%` (singularity at $\pi$-involutions). Biquaternion $\mathrm{Spin}(4)$ covers all of $SO(4)$ smoothly with an exact $O(\log T)$ Hillis–Steele parallel scan — hitting **`100%` on Parity, $S_3$, and $A_5$ ($NC^1$-complete)** while improving natural English Val BPB by `-0.038`.
+
+### 3. Zero-Parameter Holographic N-Gram Shift-Key DeltaNet
+
+Constructs a 0-parameter $5\times$ order-sensitive Holographic Reduced Representation (HRR) of unigrams + circular-rolled bigrams + trigrams, paired with **asymmetric Shift-1 key binding** ($q_t = \Phi(u_t)$, $k_t = \Phi(u_{t-1})$) inside a rectangular $[d_m \times 5 d_m]$ exact chunkwise WY Gated DeltaNet ($\lambda_{\min} = 0.97$) — unlocking `100%` MQAR, `97%` Induction, and `+0.280 BPB` live real-text copying.
+
+### 4. Decoupled Sandwich Pre-Norm DenseSkip Looped Core (`L=4`)
+
+Runs the Algebraic Twin **once** on pristine embeddings $x_0$ (preventing loop corruption and running 4× faster), runs 3 shared Pre-Norm DenseSkip iterations of `Conv(k=4) + Blelloch SignedMinGRU + SwiGLU`, injects the Algebraic Twin cleanly before the final refinement loop, and reads out through tied Hadamard logits.
 
 ---
 
