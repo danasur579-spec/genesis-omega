@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Genesis-Omega in your research, please cite it as below."
+title: "Genesis-Omega: Algebraic-Holographic Synthesis for Universal Sub-20K Byte Language Models"
+authors:
+  - family-names: Sur
+    given-names: Daniil
+date-released: 2026-12-29
+url: "https://github.com/danasur579-spec/genesis-omega"
+license: MIT
+keywords:
+  - language-models
+  - byte-level
+  - state-space-models
+  - lie-groups
+  - spin4
+  - holographic-memory
+  - chomsky-hierarchy
